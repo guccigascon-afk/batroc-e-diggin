@@ -1,0 +1,5 @@
+{
+  "name": "batroc-e-diggin",
+  "description": "Use when the user asks to e-dig, crate-dig, find rare 1970-1989 vinyl/archival records (Discogs Master Have <500), trace track-level credits, catalogs, or pressings, audit a crate, or run a BATROC digging session from a track, album, link, cover image, audio clip, timecode, flipped beat, or dig list. Not for a bare audio clip or link with no digging request or context.",
+  "version": "14.1.0"
+}

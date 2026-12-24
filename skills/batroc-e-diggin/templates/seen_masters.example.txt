@@ -1,0 +1,4 @@
+# BATROC cross-session deduplication ledger
+# Format: m<master_id> or r<release_id>  # Artist – Title
+m1323693  # Paradise (67) – We Belong Together / Tell Her
+r1612782  # Jewel (3) – Paradise / You And I
