@@ -1,0 +1,11 @@
+# BATROC Gate — Parser & Audio Check Reference
+
+Detailed parsing rules for `scripts/batroc_gate.py` (`audit` and `check-audio`). Keep this out of active digging context unless debugging a gate failure.
+
+- **Records** are list items (`*`, `-`, `+`, `1.`) and table rows under a `##`+ heading. A linked line with `Have:` that yields no record fails (`[DROPPED-LINE]`), as does an unclosed code fence. Mention neighboring masters in notes without writing `Have:`.
+- **Above the first `##`:** a list item or table row with a Discogs link fails; other linked lines (and `Seed` bullets) only warn.
+- **Skipped sections:** headings such as `Chờ xác minh`, `Chưa xác minh`, `Unverified`, `Bị loại`, `Đầu mối`, `Đường nối`, `Tham khảo`.
+- **`Bản khác` sections** are audited like any other. Only prose shaped like `- **Label:** [Name, 1998](url) ...` is skipped (with `[PROSE-SKIPPED]`): no `Have`, no `Artist – Title` dash, and every year inside link texts and outside 1970–1989.
+- **Highlights:** a list line without a backtick block that repeats a full record (same Discogs ID, same title and artist, no out-of-range year or differing year/Have/owner count) is merged, not counted twice; anything else is `[DUP-LOCAL]`.
+- **Have** is one number: `1200`, `1,200`, `1.200`, `1 200`, `2k`, `2 thousand`. Anything ambiguous (`1, 200`, `~48`) is `[HAVE-MISSING]`. Put `rec. YYYY` inside the metadata block or as a bare `(rec. YYYY)` right after it.
+- **`check-audio`** needs the artist (either form of a `Native (Latin)` name) in the video title or uploader (initials such as `I.N.D.` or their spelled-out uploader name). A bracketed Karaoke/Live/Demo/Cover/Instrumental/Remix/Tribute/sped-up/slowed/Part N marker that the record lacks is a mismatch. A link to one track passes when the video title or uploader names the artist (e.g. `Artist - Topic`). The gate does not check the track name against the record or your cue, so verify that yourself. For `Release - Topic` uploads, the title must equal the record title or one `"A / B"` side (ignoring `(...)` suffixes and a leading `"I "`); a generic one-word title (`Love`, `Soul`, `One`, `Go`) is `UNVERIFIED`. `UNVERIFIED` (also 401/403 private-or-embedding-disabled, 429, timeouts) fails only `--strict`, so always deliver with `--strict`.
